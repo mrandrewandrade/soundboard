@@ -1,6 +1,6 @@
-const CACHE = "class-instants-v7";
+const CACHE = "class-instants-v8";
 const APP_SHELL = [
-  "./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"
+  "./", "./index.html", "./styles.css?v=8", "./app.js?v=8", "./manifest.webmanifest", "./icon.svg"
 ];
 const AUDIO = [
   "ack.mp3", "airhorn.mp3", "applause-boo.mp3", "applause.mp3", "aura.mp3", "baby-laugh.mp3",
