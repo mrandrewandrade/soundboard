@@ -335,6 +335,30 @@ h1 em {
 .empty-state p { margin: .4rem 0 1.3rem; }
 .empty-state button { border: 1px solid white; border-radius: 999px; color: white; background: transparent; padding: .7rem 1rem; cursor: pointer; }
 
+.edit-library {
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 4vw, 4.5rem);
+  background: #f4f0e8;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+.edit-library-heading { max-width: 1420px; margin: 0 auto 2.25rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .7fr); align-items: end; gap: 2rem; }
+.edit-library-heading h2 { margin: .25rem 0 0; max-width: 720px; font-size: clamp(2.4rem, 5vw, 5rem); line-height: .92; letter-spacing: -.065em; }
+.edit-library-heading > p { max-width: 570px; margin: 0; color: var(--muted); line-height: 1.55; }
+.edit-clip-grid { max-width: 1420px; margin: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.edit-clip-card { --sound: #ffcf54; min-width: 0; padding: 1rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; border: 1px solid var(--line); border-radius: 1.15rem; background: #fffdf8; box-shadow: 0 3px 0 rgba(25,24,21,.08); transition: transform .16s ease, border-color .16s ease; }
+.edit-clip-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--sound) 65%, var(--ink)); }
+.edit-clip-card.is-playing { border-color: var(--sound); box-shadow: 0 4px 0 color-mix(in srgb, var(--sound) 45%, transparent); }
+.edit-play-button { position: relative; width: 72px; height: 72px; border: 3px solid var(--ink); border-radius: 50%; background: var(--sound); cursor: pointer; display: grid; place-items: center; font-size: 1.45rem; box-shadow: 0 5px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease; }
+.edit-play-button i { position: absolute; right: 8px; bottom: 7px; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid var(--ink); }
+.edit-play-button:active, .edit-clip-card.is-playing .edit-play-button { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.edit-play-button:focus-visible, .edit-download:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.edit-clip-copy { min-width: 0; }
+.edit-clip-copy small { color: var(--muted); font-size: .72rem; font-weight: 850; letter-spacing: .1em; }
+.edit-clip-copy h3 { margin: .18rem 0 .22rem; font-size: 1.05rem; line-height: 1.15; }
+.edit-clip-copy p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.edit-download { min-height: 42px; padding: .72rem .85rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .75rem; font-weight: 850; white-space: nowrap; }
+.edit-download:hover { background: var(--ink); color: white; }
+
 .now-playing {
   position: fixed;
   z-index: 30;
@@ -397,6 +421,8 @@ dialog dd { margin: 0; color: var(--muted); }
   .search-box { grid-column: 1 / -1; }
   .hero > p { margin-left: 0; }
   .sound-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .edit-library-heading { grid-template-columns: 1fr; align-items: start; }
+  .edit-clip-grid { grid-template-columns: 1fr; }
   footer { grid-template-columns: 1fr auto; }
   footer p { grid-row: 2; grid-column: 1 / -1; text-align: left; }
 }
@@ -425,6 +451,11 @@ dialog dd { margin: 0; color: var(--muted); }
   .sound-copy strong { white-space: normal; line-height: 1.15; }
   .sound-copy small { display: none; }
   .key-badge { top: .55rem; left: .55rem; }
+  .edit-library { padding-top: 3.5rem; }
+  .edit-library-heading h2 { font-size: 2.6rem; }
+  .edit-clip-card { grid-template-columns: auto minmax(0, 1fr); }
+  .edit-play-button { width: 62px; height: 62px; }
+  .edit-download { grid-column: 1 / -1; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -55,6 +55,16 @@ const sounds = [
 ];
 
 const categoryOrder = ["All", "Favorites", "Classroom", "Games", "Cheers", "Builds", "Music", "Drama", "Impact", "Memes", "My sounds"];
+const editClips = [
+  { id: "edit-cinematic-phonk", title: "Cinematic Build to Phonk Drop", note: "Music-only trailer spine", duration: "1:32", icon: "🎞️", color: "#a88bff", file: "cinematic-build-to-phonk-drop.mp3" },
+  { id: "edit-tuesday-full", title: "This Tuesday Full Mix", note: "Complete voice-free soundtrack", duration: "0:45", icon: "📅", color: "#ffcf54", file: "this-tuesday-full-mix.mp3" },
+  { id: "edit-tuesday-build", title: "Tuesday Build and Drop", note: "Trailer build through the first release", duration: "0:25", icon: "📈", color: "#ec668d", file: "this-tuesday-build-and-drop.mp3" },
+  { id: "edit-tuesday-payoff", title: "Tuesday Final Payoff", note: "Reset, escalation and final release", duration: "0:20", icon: "💥", color: "#ff765f", file: "this-tuesday-final-payoff.mp3" },
+  { id: "edit-wood-full", title: "Wood Name Tag Full Mix", note: "Complete voice-free soundtrack", duration: "0:49", icon: "🪵", color: "#d6ad52", file: "wood-name-tag-full-mix.mp3" },
+  { id: "edit-wood-build", title: "Wood Build and Drop", note: "Cinematic opening through the first payoff", duration: "0:24", icon: "🔨", color: "#67d391", file: "wood-name-tag-build-and-drop.mp3" },
+  { id: "edit-launch-ending", title: "Launch Ending Combo", note: "Goofy theme, drum hits and final impact", duration: "0:15", icon: "🎬", color: "#70d7f2", file: "launch-ending-combo.mp3" },
+  { id: "edit-mission-accepted", title: "Mission Accepted Combo", note: "Menu accept into mission-passed payoff", duration: "0:10", icon: "✅", color: "#78d18b", file: "mission-accepted-combo.mp3" }
+];
 const state = {
   activeCategory: "All",
   search: "",
@@ -79,7 +89,8 @@ const el = {
   volumeIcon: document.querySelector("#volume-icon"),
   mode: document.querySelector("#mode-button"),
   modeLabel: document.querySelector("#mode-label"),
-  toast: document.querySelector("#toast")
+  toast: document.querySelector("#toast"),
+  editGrid: document.querySelector("#edit-clip-grid")
 };
 
 let toastTimer;
@@ -132,8 +143,30 @@ function renderSounds() {
   `).join("");
 }
 
+function renderEditClips() {
+  el.editGrid.innerHTML = editClips.map((clip) => `
+    <article class="edit-clip-card" data-sound-id="${clip.id}" style="--sound:${clip.color}">
+      <button class="edit-play-button" type="button" data-edit-play="${clip.id}" aria-label="Play ${clip.title}">
+        <span aria-hidden="true">${clip.icon}</span>
+        <i aria-hidden="true"></i>
+      </button>
+      <div class="edit-clip-copy">
+        <small>${clip.duration}</small>
+        <h3>${clip.title}</h3>
+        <p>${clip.note}</p>
+      </div>
+      <a class="edit-download" href="./edit-clips/${clip.file}" download>
+        <span aria-hidden="true">↓</span> Download MP3
+      </a>
+    </article>
+  `).join("");
+}
+
 function findSound(id) {
-  return [...sounds, ...state.customSounds].find((sound) => sound.id === id);
+  const sound = [...sounds, ...state.customSounds].find((item) => item.id === id);
+  if (sound) return sound;
+  const editClip = editClips.find((item) => item.id === id);
+  return editClip ? {...editClip, url: `./edit-clips/${editClip.file}`} : undefined;
 }
 
 function playSound(sound) {
@@ -231,6 +264,11 @@ el.grid.addEventListener("click", (event) => {
   }
 });
 
+el.editGrid.addEventListener("click", (event) => {
+  const playButton = event.target.closest("[data-edit-play]");
+  if (playButton) playSound(findSound(playButton.dataset.editPlay));
+});
+
 el.search.addEventListener("input", () => {
   state.search = el.search.value;
   renderSounds();
@@ -308,6 +346,7 @@ window.addEventListener("beforeunload", () => state.customSounds.forEach((sound)
 
 renderFilters();
 renderSounds();
+renderEditClips();
 syncVolume();
 syncMode();
 
