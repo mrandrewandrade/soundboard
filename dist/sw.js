@@ -1,4 +1,4 @@
-const CACHE = "class-instants-v5";
+const CACHE = "class-instants-v6";
 const APP_SHELL = [
   "./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"
 ];
@@ -14,9 +14,14 @@ const AUDIO = [
   "thinking-time.mp3", "three-two-one-go.mp3", "undertaker-bell.mp3",
   "vine-boom.mp3", "where-going.mp3", "wow.mp3", "wrong-answer.mp3", "yeah-boy.mp3", "yes-sir.mp3"
 ].map((file) => `./audio/${file}`);
+const EDIT_CLIPS = [
+  "cinematic-build-to-phonk-drop.mp3", "launch-ending-combo.mp3", "mission-accepted-combo.mp3",
+  "this-tuesday-build-and-drop.mp3", "this-tuesday-final-payoff.mp3", "this-tuesday-full-mix.mp3",
+  "wood-name-tag-build-and-drop.mp3", "wood-name-tag-full-mix.mp3"
+].map((file) => `./edit-clips/${file}`);
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...APP_SHELL, ...AUDIO])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...APP_SHELL, ...AUDIO, ...EDIT_CLIPS])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
