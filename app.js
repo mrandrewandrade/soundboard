@@ -1,6 +1,7 @@
 const sounds = [
   { id: "applause", title: "Applause", icon: "👏", category: "Cheers", color: "#ffcf54", file: "applause.mp3" },
   { id: "crowd-applause", title: "Big Applause", icon: "🙌", category: "Cheers", color: "#ff9f43", file: "crowd-applause.mp3" },
+  { id: "layered-applause", title: "Layered Applause", icon: "🎉", category: "Cheers", color: "#f4a261", file: "layered-applause.mp3" },
   { id: "yes-sir", title: "Yes Sir", icon: "🫡", category: "Cheers", color: "#67d391", file: "yes-sir.mp3" },
   { id: "wow", title: "Anime Wow", icon: "✨", category: "Cheers", color: "#70d7f2", file: "wow.mp3" },
   { id: "yeah-boy", title: "Yeah Boy", icon: "😎", category: "Cheers", color: "#a88bff", file: "yeah-boy.mp3" },
@@ -9,10 +10,25 @@ const sounds = [
   { id: "thinking-time", title: "Thinking Time", icon: "⏳", category: "Classroom", color: "#ffcf54", file: "thinking-time.mp3" },
   { id: "three-two-one", title: "3, 2, 1, Go!", icon: "🏁", category: "Classroom", color: "#61c7ff", file: "three-two-one-go.mp3" },
   { id: "few-moments", title: "A Few Moments Later", icon: "⌛", category: "Classroom", color: "#e7a66f", file: "few-moments-later.mp3" },
+  { id: "kart-item-select", title: "Vehicle Select", icon: "🏎️", category: "Games", color: "#56c7ff", file: "kart-item-select.mp3" },
+  { id: "gta-menu-enter", title: "Menu Accept", icon: "🎮", category: "Games", color: "#78d18b", file: "gta-menu-enter.mp3" },
+  { id: "gta-mission-passed", title: "Mission Passed", icon: "✅", category: "Games", color: "#f3cf5b", file: "gta-mission-passed.mp3" },
+  { id: "clown-horn", title: "Clown Horn", icon: "🤡", category: "Games", color: "#ff7b72", file: "clown-horn.mp3" },
+  { id: "rimshot", title: "Ba Dum Tss", icon: "🥁", category: "Classroom", color: "#c9a66b", file: "rimshot-ba-dum-tss.mp3" },
   { id: "let-them-cook", title: "Let Them Cook", icon: "🍳", category: "Classroom", color: "#ff9f43", file: "let-them-cook.mp3" },
   { id: "no-problem-hook", title: "No Problem (Quick)", icon: "😏", category: "Classroom", color: "#69c7a5", file: "no-problem-clean-hook.mp3" },
   { id: "no-problem-ramp", title: "No Problem (Ramp)", icon: "📈", category: "Classroom", color: "#8a7cf0", file: "no-problem-ramp-clean.mp3" },
   { id: "epic", title: "Epic Moment", icon: "🏆", category: "Drama", color: "#f3cf5b", file: "epic.mp3" },
+  { id: "tension-riser", title: "Long Tension Riser", icon: "📈", category: "Builds", color: "#d59aec", file: "tension-riser.wav" },
+  { id: "teaser-drone", title: "Trailer Drone", icon: "🌌", category: "Builds", color: "#6e9cf6", file: "teaser-drone.wav" },
+  { id: "teaser-drum", title: "Trailer Drum", icon: "🥁", category: "Builds", color: "#ff765f", file: "teaser-drum.wav" },
+  { id: "teaser-sub", title: "Sub Impact", icon: "◉", category: "Builds", color: "#a88bff", file: "teaser-sub.wav" },
+  { id: "teaser-riser", title: "Short Tension Riser", icon: "↗", category: "Builds", color: "#ec668d", file: "teaser-riser.wav" },
+  { id: "teaser-reveal-impact", title: "Reveal Impact", icon: "✦", category: "Builds", color: "#ff9f43", file: "teaser-reveal-impact.wav" },
+  { id: "teaser-final-impact", title: "Final Impact", icon: "★", category: "Builds", color: "#ffcf54", file: "teaser-final-impact.wav" },
+  { id: "cinematic-bed", title: "Cinematic Bed", icon: "🎞️", category: "Music", color: "#6179b8", file: "cinematic-bed.mp3" },
+  { id: "phonk-drop", title: "Phonk Build-Up", icon: "🔥", category: "Music", color: "#a88bff", file: "phonk-drop.mp3" },
+  { id: "teaser-goofy-outro", title: "Launch Ending Theme", icon: "🎬", category: "Music", color: "#f3cf5b", file: "teaser-goofy-outro.wav" },
   { id: "dun-dun-dun", title: "Dun Dun Dun", icon: "🎺", category: "Drama", color: "#ff765f", file: "dun-dun-dun.mp3" },
   { id: "undertaker", title: "The Bell", icon: "🔔", category: "Drama", color: "#9f8aff", file: "undertaker-bell.mp3" },
   { id: "role-reveal", title: "Role Reveal", icon: "👀", category: "Drama", color: "#ec668d", file: "role-reveal.mp3" },
@@ -38,7 +54,7 @@ const sounds = [
   { id: "ack", title: "Ack!", icon: "😵", category: "Memes", color: "#d59aec", file: "ack.mp3" }
 ];
 
-const categoryOrder = ["All", "Favorites", "Classroom", "Cheers", "Drama", "Impact", "Memes", "My sounds"];
+const categoryOrder = ["All", "Favorites", "Classroom", "Games", "Cheers", "Builds", "Music", "Drama", "Impact", "Memes", "My sounds"];
 const state = {
   activeCategory: "All",
   search: "",
