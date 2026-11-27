@@ -8,7 +8,7 @@ Live site: <https://mrandrewandrade.github.io/soundboard/>
 
 Double-click **Launch Class Instants.cmd**. It starts a small local server and opens the board in your browser. Close the minimized **Class Instants Server** window when you are finished.
 
-No internet connection is required. The board includes 53 bundled sounds, eight combined edit-ready sequences, and also lets you add temporary audio files for the current browser session.
+No internet connection is required. The board includes 50 bundled instant sounds, three full song clips for editing, and also lets you add temporary audio files for the current browser session.
 
 The bundled library includes the music beds, build-up stems, impacts, meme reactions, and game
 cues used by the Personal Brand, This Tuesday, Wood Name Tag, and Logo Stamp videos.

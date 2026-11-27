@@ -26,9 +26,6 @@ const sounds = [
   { id: "teaser-riser", title: "Short Tension Riser", icon: "↗", category: "Builds", color: "#ec668d", file: "teaser-riser.wav" },
   { id: "teaser-reveal-impact", title: "Reveal Impact", icon: "✦", category: "Builds", color: "#ff9f43", file: "teaser-reveal-impact.wav" },
   { id: "teaser-final-impact", title: "Final Impact", icon: "★", category: "Builds", color: "#ffcf54", file: "teaser-final-impact.wav" },
-  { id: "cinematic-bed", title: "Cinematic Bed", icon: "🎞️", category: "Music", color: "#6179b8", file: "cinematic-bed.mp3" },
-  { id: "phonk-drop", title: "Phonk Build-Up", icon: "🔥", category: "Music", color: "#a88bff", file: "phonk-drop.mp3" },
-  { id: "teaser-goofy-outro", title: "Launch Ending Theme", icon: "🎬", category: "Music", color: "#f3cf5b", file: "teaser-goofy-outro.wav" },
   { id: "dun-dun-dun", title: "Dun Dun Dun", icon: "🎺", category: "Drama", color: "#ff765f", file: "dun-dun-dun.mp3" },
   { id: "undertaker", title: "The Bell", icon: "🔔", category: "Drama", color: "#9f8aff", file: "undertaker-bell.mp3" },
   { id: "role-reveal", title: "Role Reveal", icon: "👀", category: "Drama", color: "#ec668d", file: "role-reveal.mp3" },
@@ -54,16 +51,11 @@ const sounds = [
   { id: "ack", title: "Ack!", icon: "😵", category: "Memes", color: "#d59aec", file: "ack.mp3" }
 ];
 
-const categoryOrder = ["All", "Favorites", "Classroom", "Games", "Cheers", "Builds", "Music", "Drama", "Impact", "Memes", "My sounds"];
-const editClips = [
-  { id: "edit-cinematic-phonk", title: "Cinematic Build to Phonk Drop", note: "Music-only trailer spine", duration: "1:32", icon: "🎞️", color: "#a88bff", file: "cinematic-build-to-phonk-drop.mp3" },
-  { id: "edit-tuesday-full", title: "This Tuesday Full Mix", note: "Complete voice-free soundtrack", duration: "0:45", icon: "📅", color: "#ffcf54", file: "this-tuesday-full-mix.mp3" },
-  { id: "edit-tuesday-build", title: "Tuesday Build and Drop", note: "Trailer build through the first release", duration: "0:25", icon: "📈", color: "#ec668d", file: "this-tuesday-build-and-drop.mp3" },
-  { id: "edit-tuesday-payoff", title: "Tuesday Final Payoff", note: "Reset, escalation and final release", duration: "0:20", icon: "💥", color: "#ff765f", file: "this-tuesday-final-payoff.mp3" },
-  { id: "edit-wood-full", title: "Wood Name Tag Full Mix", note: "Complete voice-free soundtrack", duration: "0:49", icon: "🪵", color: "#d6ad52", file: "wood-name-tag-full-mix.mp3" },
-  { id: "edit-wood-build", title: "Wood Build and Drop", note: "Cinematic opening through the first payoff", duration: "0:24", icon: "🔨", color: "#67d391", file: "wood-name-tag-build-and-drop.mp3" },
-  { id: "edit-launch-ending", title: "Launch Ending Combo", note: "Goofy theme, drum hits and final impact", duration: "0:15", icon: "🎬", color: "#70d7f2", file: "launch-ending-combo.mp3" },
-  { id: "edit-mission-accepted", title: "Mission Accepted Combo", note: "Menu accept into mission-passed payoff", duration: "0:10", icon: "✅", color: "#78d18b", file: "mission-accepted-combo.mp3" }
+const categoryOrder = ["All", "Favorites", "Classroom", "Games", "Cheers", "Builds", "Drama", "Impact", "Memes", "My sounds"];
+const fullSongs = [
+  { id: "song-cinematic-bed", title: "Cinematic Bed", note: "Original full instrumental trailer bed", duration: "1:09", icon: "🎞️", color: "#6179b8", file: "cinematic-bed.mp3" },
+  { id: "song-phonk-drop", title: "Phonk Drop", note: "Original full build and drop track", duration: "0:22", icon: "🔥", color: "#a88bff", file: "phonk-drop.mp3" },
+  { id: "song-launch-ending", title: "Launch Ending Theme", note: "Original full plucky outro track", duration: "0:05", icon: "🎬", color: "#f3cf5b", file: "teaser-goofy-outro.wav" }
 ];
 const state = {
   activeCategory: "All",
@@ -90,7 +82,7 @@ const el = {
   mode: document.querySelector("#mode-button"),
   modeLabel: document.querySelector("#mode-label"),
   toast: document.querySelector("#toast"),
-  editGrid: document.querySelector("#edit-clip-grid")
+  songGrid: document.querySelector("#song-grid")
 };
 
 let toastTimer;
@@ -143,20 +135,20 @@ function renderSounds() {
   `).join("");
 }
 
-function renderEditClips() {
-  el.editGrid.innerHTML = editClips.map((clip) => `
-    <article class="edit-clip-card" data-sound-id="${clip.id}" style="--sound:${clip.color}">
-      <button class="edit-play-button" type="button" data-edit-play="${clip.id}" aria-label="Play ${clip.title}">
-        <span aria-hidden="true">${clip.icon}</span>
+function renderFullSongs() {
+  el.songGrid.innerHTML = fullSongs.map((song) => `
+    <article class="song-card" data-sound-id="${song.id}" style="--sound:${song.color}">
+      <button class="song-play-button" type="button" data-song-play="${song.id}" aria-label="Play ${song.title}">
+        <span aria-hidden="true">${song.icon}</span>
         <i aria-hidden="true"></i>
       </button>
-      <div class="edit-clip-copy">
-        <small>${clip.duration}</small>
-        <h3>${clip.title}</h3>
-        <p>${clip.note}</p>
+      <div class="song-copy">
+        <small>${song.duration}</small>
+        <h3>${song.title}</h3>
+        <p>${song.note}</p>
       </div>
-      <a class="edit-download" href="./edit-clips/${clip.file}" download>
-        <span aria-hidden="true">↓</span> Download MP3
+      <a class="song-download" href="./audio/${song.file}" download>
+        <span aria-hidden="true">↓</span> Download
       </a>
     </article>
   `).join("");
@@ -165,8 +157,8 @@ function renderEditClips() {
 function findSound(id) {
   const sound = [...sounds, ...state.customSounds].find((item) => item.id === id);
   if (sound) return sound;
-  const editClip = editClips.find((item) => item.id === id);
-  return editClip ? {...editClip, url: `./edit-clips/${editClip.file}`} : undefined;
+  const fullSong = fullSongs.find((item) => item.id === id);
+  return fullSong ? {...fullSong, url: `./audio/${fullSong.file}`} : undefined;
 }
 
 function playSound(sound) {
@@ -264,9 +256,9 @@ el.grid.addEventListener("click", (event) => {
   }
 });
 
-el.editGrid.addEventListener("click", (event) => {
-  const playButton = event.target.closest("[data-edit-play]");
-  if (playButton) playSound(findSound(playButton.dataset.editPlay));
+el.songGrid.addEventListener("click", (event) => {
+  const playButton = event.target.closest("[data-song-play]");
+  if (playButton) playSound(findSound(playButton.dataset.songPlay));
 });
 
 el.search.addEventListener("input", () => {
@@ -346,7 +338,7 @@ window.addEventListener("beforeunload", () => state.customSounds.forEach((sound)
 
 renderFilters();
 renderSounds();
-renderEditClips();
+renderFullSongs();
 syncVolume();
 syncMode();
 
